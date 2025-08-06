@@ -1,0 +1,744 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Data Uniformity Analysis Report</title>
+            <meta charset="utf-8">
+            <style>
+                body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+                .header { background-color: #f0f8ff; padding: 20px; border-radius: 10px; }
+                .section { margin: 30px 0; }
+                .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+                .metric-card { background-color: #f9f9f9; padding: 15px; border-radius: 8px; border-left: 4px solid #007acc; }
+                .metric-value { font-size: 24px; font-weight: bold; color: #007acc; }
+                .metric-label { color: #666; font-size: 14px; }
+                table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+                th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                th { background-color: #f2f2f2; }
+                .quality-excellent { color: #28a745; font-weight: bold; }
+                .quality-good { color: #17a2b8; font-weight: bold; }
+                .quality-average { color: #ffc107; font-weight: bold; }
+                .quality-poor { color: #dc3545; font-weight: bold; }
+                .scale-bar { display: inline-block; width: 100px; height: 10px; background: linear-gradient(to right, #dc3545, #ffc107, #17a2b8, #28a745); border-radius: 5px; margin-left: 10px; }
+                .outlier-box { background-color: #ffe6e6; border: 1px solid #ff9999; padding: 10px; margin: 10px 0; border-radius: 5px; }
+                .outlier-text { font-family: monospace; font-size: 12px; background-color: #f8f9fa; padding: 5px; border-radius: 3px; margin: 5px 0; }
+                .recommendation { background-color: #e8f5e8; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; }
+                .warning { background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; }
+                .alert { background-color: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; margin: 15px 0; }
+                .business-tip { background-color: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin: 15px 0; }
+                .collapsible { background-color: #f1f1f1; color: #444; cursor: pointer; padding: 18px; width: 100%; border: none; text-align: left; outline: none; font-size: 15px; border-radius: 4px; margin: 5px 0; }
+                .collapsible:hover { background-color: #ddd; }
+                .content { padding: 0 18px; display: none; overflow: hidden; background-color: #f9f9f9; border-radius: 0 0 4px 4px; }
+                .collapsible-container { margin: 20px 0; }
+                .overlap-matrix { overflow-x: auto; max-width: 100%; }
+                .overlap-matrix table { min-width: 600px; font-size: 11px; }
+                .overlap-matrix th { background-color: #f8f9fa; font-weight: bold; min-width: 30px; }
+                .overlap-matrix td { min-width: 30px; padding: 3px; }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>📊 Rapport d'Analyse de l'Uniformité des Données</h1>
+                <p><strong>Dataset analysé :</strong> 2542 échantillons textuels</p>
+                <p><em>Ce rapport évalue la qualité et la distribution de vos données d'entraînement</em></p>
+            </div>
+
+            <div class="section">
+                <h2>📈 Résumé Exécutif</h2>
+                <div class="metrics-grid">
+                    
+        <div class="metric-card">
+            <div class="metric-value">2542</div>
+            <div class="metric-label">Total Samples</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">768</div>
+            <div class="metric-label">Embedding Dimension</div>
+        </div>
+        
+            <div class="metric-card">
+                <div class="metric-value">22</div>
+                <div class="metric-label">Unique Classes</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-value">0.086583</div>
+                <div class="metric-label">h_min</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">0.7925</div>
+                <div class="metric-label">Uniformity Score</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">44</div>
+                <div class="metric-label">Outliers Detected</div>
+            </div>
+            
+                </div>
+                
+        <div class="recommendation">
+            <h3>🎯 Évaluation Globale : Bon</h3>
+            <p><strong>Uniformité :</strong> <span class="quality-good">0.793/1.0</span> -
+            <strong>Couverture :</strong> <span class="quality-average">0.382/1.0</span> -
+            <strong>Outliers :</strong> <span class="quality-average">44 détectés</span></p>
+        </div>
+        
+            </div>
+
+            
+        <div class="section">
+            <h2>📊 Métriques Détaillées</h2>
+            <table>
+                <tr><th>Métrique</th><th>Valeur</th><th>Qualité</th><th>Impact Métier</th></tr>
+                <tr><td><strong>Score d'Uniformité</strong></td><td>0.7925</td><td>Bon</td>
+                    <td>Détermine la rapidité d'apprentissage du modèle</td></tr>
+                <tr><td><strong>Couverture Spatiale</strong></td><td>0.3817</td><td>Moyen</td>
+                    <td>Capacité du modèle à gérer des cas variés</td></tr>
+                <tr><td><strong>Distance Minimale (h_min)</strong></td><td>0.086583</td><td>-</td>
+                    <td>Plus c'est élevé, mieux les données sont séparées</td></tr>
+                <tr><td><strong>Distance Moyenne</strong></td><td>0.608258</td><td>-</td>
+                    <td>Répartition générale des données</td></tr>
+                <tr><td><strong>Nombre de Clusters</strong></td><td>13</td><td>-</td>
+                    <td>Groupes naturels trouvés dans les données</td></tr>
+                <tr><td><strong>Nombre d'Outliers</strong></td><td>44</td><td>-</td>
+                    <td>Données potentiellement problématiques</td></tr>
+            </table>
+        </div>
+        
+
+            
+        <div class="section">
+            <h2>🚨 Analyse des Outliers (44 détectés)</h2>
+            <div class="warning">
+                <p><strong>Taux d'outliers :</strong> ~2.2% du dataset</p>
+                <p><strong>Recommandation :</strong> Examinez ces données pour identifier d'éventuelles erreurs d'étiquetage ou des cas vraiment exceptionnels.</p>
+            </div>
+
+            <h3>📋 Liste Complète des Outliers</h3>
+            <button class="collapsible">📂 Afficher/Masquer tous les outliers (44 éléments)</button>
+            <div class="content">
+            
+            <div class="outlier-box">
+                <strong>Outlier #1</strong> - Classe: <strong>assistance_cles</strong>
+                <div class="outlier-text">j'ai perdu la carte de ma voiture</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #2</strong> - Classe: <strong>assistance_cles</strong>
+                <div class="outlier-text">j'ai perdu la carte de mon véhicule</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #3</strong> - Classe: <strong>assistance_cles</strong>
+                <div class="outlier-text">j'ai perdu la clé de ma voiture</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #4</strong> - Classe: <strong>assistance_cles</strong>
+                <div class="outlier-text">j'ai perdu les clés de ma voiture</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #5</strong> - Classe: <strong>assistance_deces</strong>
+                <div class="outlier-text">je veux rentrer pour les obsèques de ma grand-mère</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #6</strong> - Classe: <strong>assistance_deces</strong>
+                <div class="outlier-text">je veux rentrer pour les obsèques de mon grand-père</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #7</strong> - Classe: <strong>assistance_deces</strong>
+                <div class="outlier-text">mis fin à ses jours</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #8</strong> - Classe: <strong>assistance_deces</strong>
+                <div class="outlier-text">vient de perdre la vie</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #9</strong> - Classe: <strong>assistance_habitation</strong>
+                <div class="outlier-text">je n' ai plus d'électricité</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #10</strong> - Classe: <strong>assistance_habitation</strong>
+                <div class="outlier-text">je n'ai plus d'électricité</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #11</strong> - Classe: <strong>assistance_medicale</strong>
+                <div class="outlier-text">j'ai eu un accident de ski</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #12</strong> - Classe: <strong>assistance_medicale</strong>
+                <div class="outlier-text">j'ai eu un accident de vélo</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #13</strong> - Classe: <strong>assistance_medicale</strong>
+                <div class="outlier-text">rapatriement opération extérieur</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #14</strong> - Classe: <strong>dde_assurance_vague</strong>
+                <div class="outlier-text">je souhaite connaître les détails de mon assurance scooter</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #15</strong> - Classe: <strong>dde_assurance_vague</strong>
+                <div class="outlier-text">je souhaite connaître les détails de mon assurance voiture</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #16</strong> - Classe: <strong>dde_hebergement</strong>
+                <div class="outlier-text">demande chambre disponible</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #17</strong> - Classe: <strong>dde_hebergement</strong>
+                <div class="outlier-text">réservation immédiate</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #18</strong> - Classe: <strong>dde_hebergement</strong>
+                <div class="outlier-text">résolution de problème pour une réservation d'hôtel non confirmée</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #19</strong> - Classe: <strong>dde_hebergement</strong>
+                <div class="outlier-text">un hôtel pour attendre la fin des réparations</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #20</strong> - Classe: <strong>dde_mobilite</strong>
+                <div class="outlier-text">un billet d'avion pour pouvoir assister à l'enterrement</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #21</strong> - Classe: <strong>dde_mobilite</strong>
+                <div class="outlier-text">un billet de train pour pouvoir assister à l'enterrement</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #22</strong> - Classe: <strong>dde_remboursement</strong>
+                <div class="outlier-text">je suis à l'hôpital et je souhaite savoir si vous couvrez les frais de télévision</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #23</strong> - Classe: <strong>dde_remboursement</strong>
+                <div class="outlier-text">je suis à l'hôpital et je voudrais savoir si vous remboursez les frais de télévision</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #24</strong> - Classe: <strong>dde_remboursement</strong>
+                <div class="outlier-text">prise en charge des frais de recherche en montagne</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #25</strong> - Classe: <strong>dde_remboursement</strong>
+                <div class="outlier-text">prise en charge des frais de recherche à la montagne</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #26</strong> - Classe: <strong>dde_remboursement</strong>
+                <div class="outlier-text">prise en charge des frais de secours en piste</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #27</strong> - Classe: <strong>dde_remboursement</strong>
+                <div class="outlier-text">prise en charge des frais de secours sur piste</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #28</strong> - Classe: <strong>dde_transfert_vehicule</strong>
+                <div class="outlier-text">rapatriement d'une moto accidentée</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #29</strong> - Classe: <strong>dde_transfert_vehicule</strong>
+                <div class="outlier-text">rapatriement d'une voiture accidentée</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #30</strong> - Classe: <strong>dde_vehicule_autre</strong>
+                <div class="outlier-text">je cherche un garage</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #31</strong> - Classe: <strong>dde_vehicule_autre</strong>
+                <div class="outlier-text">je recherche un garage</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #32</strong> - Classe: <strong>dde_vehicule_autre</strong>
+                <div class="outlier-text">récupérer les bagages laisser dans ma voiture</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #33</strong> - Classe: <strong>dde_vehicule_autre</strong>
+                <div class="outlier-text">suivi de la réparation de mon camion suite à un accident</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #34</strong> - Classe: <strong>dde_vehicule_autre</strong>
+                <div class="outlier-text">suivi de la réparation de mon véhicule suite à un accident</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #35</strong> - Classe: <strong>first_appel_assistance_vehicule</strong>
+                <div class="outlier-text">disfonctionnement d'ad blue</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #36</strong> - Classe: <strong>first_appel_assistance_vehicule</strong>
+                <div class="outlier-text">dysfonctionnement d'ad blue</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #37</strong> - Classe: <strong>nlu_fallback</strong>
+                <div class="outlier-text">ai aucune idée</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #38</strong> - Classe: <strong>nlu_fallback</strong>
+                <div class="outlier-text">ok d'accord</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #39</strong> - Classe: <strong>nlu_fallback</strong>
+                <div class="outlier-text">putain</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #40</strong> - Classe: <strong>suivi_non_defini</strong>
+                <div class="outlier-text">dépannage effectué le</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #41</strong> - Classe: <strong>suivi_non_defini</strong>
+                <div class="outlier-text">l'expert est passé et je n' ai pas reçu l'avis de l'expert</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #42</strong> - Classe: <strong>suivi_non_defini</strong>
+                <div class="outlier-text">l'expert est passé et je n'ai pas reçu l'avis de l'expert</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #43</strong> - Classe: <strong>suivi_non_defini</strong>
+                <div class="outlier-text">on devait me rappeller</div>
+            </div>
+            
+            <div class="outlier-box">
+                <strong>Outlier #44</strong> - Classe: <strong>suivi_non_defini</strong>
+                <div class="outlier-text">suivi d'accord</div>
+            </div>
+            
+
+            </div>
+
+            <div class="recommendation">
+                <h4>💡 Actions Recommandées</h4>
+                <ul>
+                    <li>Vérifiez si ces textes sont correctement étiquetés</li>
+                    <li>Déterminez s'ils représentent des cas métier légitimes mais rares</li>
+                    <li>Considérez les supprimer s'ils sont clairement erronés</li>
+                    <li>Ajoutez plus d'exemples similaires s'ils sont légitimes</li>
+                </ul>
+            </div>
+        </div>
+        
+
+            
+        <div class="section">
+            <h2>📊 Analyse par Classe Métier</h2>
+
+            <div class="recommendation">
+                <h4>🏆 Classes les mieux distribuées</h4>
+                <p>assistance_juridique, assistance_deces, dde_hebergement</p>
+            </div>
+
+            <div class="warning">
+                <h4>⚠️ Classes à améliorer</h4>
+                <p>dde_vehicule_autre, first_appel_assistance_non_definie, dde_transfert_vehicule</p>
+                <p><em>Ces classes pourraient bénéficier de données supplémentaires ou d'un rééquilibrage.</em></p>
+            </div>
+
+            <table>
+                <tr><th>Classe</th><th>Échantillons</th><th>h_min</th><th>Uniformité</th><th>Couverture</th></tr>
+                
+            <tr>
+                <td>assistance_juridique</td>
+                <td>110</td>
+                <td>0.170373</td>
+                <td><span class="quality-excellent">0.8683</span></td>
+                <td>0.4664</td>
+            </tr>
+            
+            <tr>
+                <td>assistance_deces</td>
+                <td>102</td>
+                <td>0.087766</td>
+                <td><span class="quality-excellent">0.8629</span></td>
+                <td>0.4275</td>
+            </tr>
+            
+            <tr>
+                <td>dde_hebergement</td>
+                <td>99</td>
+                <td>0.276505</td>
+                <td><span class="quality-excellent">0.8628</span></td>
+                <td>0.5259</td>
+            </tr>
+            
+            <tr>
+                <td>reclamation_assistance</td>
+                <td>110</td>
+                <td>0.171420</td>
+                <td><span class="quality-excellent">0.8573</span></td>
+                <td>0.4993</td>
+            </tr>
+            
+            <tr>
+                <td>dde_mobilite</td>
+                <td>73</td>
+                <td>0.106289</td>
+                <td><span class="quality-excellent">0.8550</span></td>
+                <td>0.5225</td>
+            </tr>
+            
+            <tr>
+                <td>assistance_domicile</td>
+                <td>107</td>
+                <td>0.213862</td>
+                <td><span class="quality-excellent">0.8542</span></td>
+                <td>0.4868</td>
+            </tr>
+            
+            <tr>
+                <td>dde_assurance</td>
+                <td>145</td>
+                <td>0.240698</td>
+                <td><span class="quality-excellent">0.8520</span></td>
+                <td>0.4672</td>
+            </tr>
+            
+            <tr>
+                <td>assistance_navigation_de_plaisance</td>
+                <td>118</td>
+                <td>0.133247</td>
+                <td><span class="quality-excellent">0.8517</span></td>
+                <td>0.4639</td>
+            </tr>
+            
+            <tr>
+                <td>prestataire_assistance</td>
+                <td>110</td>
+                <td>0.201456</td>
+                <td><span class="quality-excellent">0.8506</span></td>
+                <td>0.5014</td>
+            </tr>
+            
+            <tr>
+                <td>dde_assurance_vague</td>
+                <td>105</td>
+                <td>0.107626</td>
+                <td><span class="quality-good">0.8498</span></td>
+                <td>0.4929</td>
+            </tr>
+            
+            <tr>
+                <td>assistance_habitation</td>
+                <td>109</td>
+                <td>0.210552</td>
+                <td><span class="quality-good">0.8494</span></td>
+                <td>0.4952</td>
+            </tr>
+            
+            <tr>
+                <td>dde_remboursement</td>
+                <td>113</td>
+                <td>0.086583</td>
+                <td><span class="quality-good">0.8482</span></td>
+                <td>0.4591</td>
+            </tr>
+            
+            <tr>
+                <td>assistance_vol</td>
+                <td>100</td>
+                <td>0.156083</td>
+                <td><span class="quality-good">0.8480</span></td>
+                <td>0.4523</td>
+            </tr>
+            
+            <tr>
+                <td>nlu_fallback</td>
+                <td>162</td>
+                <td>0.131205</td>
+                <td><span class="quality-good">0.8465</span></td>
+                <td>0.4784</td>
+            </tr>
+            
+            <tr>
+                <td>first_appel_assistance_vehicule</td>
+                <td>174</td>
+                <td>0.164875</td>
+                <td><span class="quality-good">0.8446</span></td>
+                <td>0.4286</td>
+            </tr>
+            
+            <tr>
+                <td>assistance_cles</td>
+                <td>118</td>
+                <td>0.094082</td>
+                <td><span class="quality-good">0.8435</span></td>
+                <td>0.3895</td>
+            </tr>
+            
+            <tr>
+                <td>assistance_medicale</td>
+                <td>125</td>
+                <td>0.090395</td>
+                <td><span class="quality-good">0.8432</span></td>
+                <td>0.4765</td>
+            </tr>
+            
+            <tr>
+                <td>dde_attestation</td>
+                <td>100</td>
+                <td>0.167116</td>
+                <td><span class="quality-good">0.8392</span></td>
+                <td>0.4384</td>
+            </tr>
+            
+            <tr>
+                <td>suivi_non_defini</td>
+                <td>112</td>
+                <td>0.276644</td>
+                <td><span class="quality-good">0.8381</span></td>
+                <td>0.5383</td>
+            </tr>
+            
+            <tr>
+                <td>dde_vehicule_autre</td>
+                <td>114</td>
+                <td>0.113478</td>
+                <td><span class="quality-good">0.8323</span></td>
+                <td>0.4748</td>
+            </tr>
+            
+            <tr>
+                <td>first_appel_assistance_non_definie</td>
+                <td>132</td>
+                <td>0.137822</td>
+                <td><span class="quality-good">0.8275</span></td>
+                <td>0.4889</td>
+            </tr>
+            
+            <tr>
+                <td>dde_transfert_vehicule</td>
+                <td>104</td>
+                <td>0.125663</td>
+                <td><span class="quality-good">0.8225</span></td>
+                <td>0.4556</td>
+            </tr>
+            
+            </table>
+        </div>
+        
+
+            
+        <div class="section">
+            <h2>🎯 Matrice de Chevauchement Inter-Classes</h2>
+
+            <div class="business-tip">
+                <h4>📊 Comment lire cette matrice de chevauchement</h4>
+                <p>Cette matrice montre le degré de chevauchement entre les classes (basé sur la séparabilité) :</p>
+                <ul>
+                    <li><span class="quality-excellent">0.00</span> : Pas de chevauchement (classes identiques)</li>
+                    <li><span class="quality-poor">≥ 0.70</span> : Chevauchement élevé - Risque de confusion</li>
+                    <li><span class="quality-average">0.50-0.70</span> : Chevauchement modéré - Attention requise</li>
+                    <li><span class="quality-good">0.30-0.50</span> : Chevauchement faible</li>
+                    <li>< 0.30 : Classes bien séparées</li>
+                </ul>
+                <p><em>Plus le score est bas, mieux les classes sont séparées.</em></p>
+            </div>
+
+            <div class='recommendation'><h4>✅ Excellente séparation des classes</h4><p>Toutes vos classes sont bien distinctes dans l'espace vectoriel.</p></div>
+
+            <div class="collapsible-container">
+                <button class="collapsible">📊 Afficher/Masquer la matrice complète</button>
+                <div class="content">
+                    <div class="overlap-matrix">
+                        
+            <table style="font-size: 12px;">
+                <tr><th>Classes</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_assurance_v...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_dece...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_juri...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">nlu_fallback</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_habi...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">suivi_non_defin...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_vol</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_domi...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">first_appel_ass...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_navi...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_attestation</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">first_appel_ass...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_transfert_v...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_vehicule_au...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_cles</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">reclamation_ass...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">prestataire_ass...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">assistance_medi...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_rembourseme...</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_assurance</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_hebergement</th><th style="writing-mode: vertical-rl; text-orientation: mixed; padding: 5px;">dde_mobilite</th></tr><tr><td><strong>dde_assurance_vague</strong></td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td></tr><tr><td><strong>assistance_deces</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.42</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td></tr><tr><td><strong>assistance_juridique</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.43</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td></tr><tr><td><strong>nlu_fallback</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td></tr><tr><td><strong>assistance_habitatio...</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td></tr><tr><td><strong>suivi_non_defini</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>assistance_vol</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td></tr><tr><td><strong>assistance_domicile</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>first_appel_assistan...</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>assistance_navigatio...</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.41</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td></tr><tr><td><strong>dde_attestation</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.42</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td></tr><tr><td><strong>first_appel_assistan...</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td></tr><tr><td><strong>dde_transfert_vehicu...</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>dde_vehicule_autre</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>assistance_cles</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.41</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.44</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td></tr><tr><td><strong>reclamation_assistan...</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td></tr><tr><td><strong>prestataire_assistan...</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>assistance_medicale</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td></tr><tr><td><strong>dde_remboursement</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.45</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>dde_assurance</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>dde_hebergement</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td></tr><tr><td><strong>dde_mobilite</strong></td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.46</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.47</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.48</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-good" style="text-align: center; padding: 4px;">0.49</td><td class="quality-excellent" style="text-align: center; padding: 4px;">0.00</td></tr></table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendation">
+                <h4>💡 Recommandations basées sur l'analyse</h4>
+                <ul>
+                    <li><strong>Chevauchement élevé (&gt;0.70) :</strong> Considérez fusionner ces classes ou ajouter des exemples plus distinctifs</li>
+                    <li><strong>Chevauchement modéré (0.50-0.70) :</strong> Augmentez la diversité des exemples pour mieux séparer ces classes</li>
+                    <li><strong>Chevauchement faible (&lt;0.30) :</strong> Excellente séparation, conservez cette qualité</li>
+                    <li><strong>Pas de chevauchement significatif :</strong> Votre étiquetage est cohérent et vos classes bien définies</li>
+                </ul>
+            </div>
+
+            <div class="alert">
+                <h4>⚡ Impact sur les performances</h4>
+                <p>Un chevauchement élevé entre classes peut causer :</p>
+                <ul>
+                    <li><strong>Confusion du modèle</strong> entre classes qui se chevauchent</li>
+                    <li><strong>Baisse de l'accuracy</strong> sur ces classes spécifiques</li>
+                    <li><strong>Instabilité des prédictions</strong> en production</li>
+                    <li><strong>Temps d'entraînement plus long</strong> pour apprendre les distinctions subtiles</li>
+                </ul>
+            </div>
+        </div>
+        
+
+            
+        <div class="section">
+            <h2>💼 Insights Métier</h2>
+
+            <div class="business-tip">
+                <h4>🎯 Niveau de Qualité des Données</h4>
+                <p><strong>Statut :</strong> <span class="quality-good">Good for Training</span></p>
+                <p><strong>Gain d'efficacité estimé :</strong> +18% par rapport à un dataset non optimisé</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">2.0%</div>
+                    <div class="metric-label">Taux de Données Suspectes</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">22</div>
+                    <div class="metric-label">Classes Métier Analysées</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">13</div>
+                    <div class="metric-label">Groupes Naturels Détectés</div>
+                </div>
+            </div>
+
+            <div class="business-tip">
+                <h4>💡 Ce que cela signifie pour votre projet</h4>
+                <ul>
+                    <li><strong>Temps d'entraînement :</strong> Optimisé</li>
+                    <li><strong>Robustesse du modèle :</strong> À améliorer - risque de cas non couverts</li>
+                    <li><strong>Maintenance :</strong> 44 données à vérifier</li>
+                    <li><strong>Performance attendue :</strong> Stable et fiable</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                <h4>⚠️ Points d'attention pour la production</h4>
+                <ul>
+                    <li>Surveillez les nouvelles données similaires aux outliers détectés</li>
+                    <li>Dataset stable pour la production</li>
+                    <li>Envisagez d'augmenter la diversité</li>
+                </ul>
+            </div>
+
+            <div class="recommendation">
+                <h4>📊 Benchmark Sectoriel</h4>
+                <p>Comparé aux standards de l'industrie :</p>
+                <ul>
+                    <li><strong>Uniformité :</strong> ✅ Au-dessus de la moyenne</li>
+                    <li><strong>Couverture :</strong> 📈 Diversité limitée</li>
+                    <li><strong>Propreté :</strong> ✅ Qualité acceptable</li>
+                </ul>
+            </div>
+        </div>
+        
+
+            
+        <div class="section">
+            <h2>💡 Recommandations d'Action</h2>
+            <div class="recommendation">
+                <h4>🎯 Plan d'amélioration suggéré</h4>
+                <ol>
+                    <li>📈 **Améliorer la distribution** : Bonne base, mais peut être optimisée en diversifiant certaines classes.</li>
+<li>🎯 **Augmenter la diversité** : Vos données couvrent peu l'espace disponible. Diversifiez le vocabulaire et les formulations.</li>
+                </ol>
+            </div>
+
+            <div class="alert">
+                <h4>⚡ Impact sur les performances</h4>
+                <p>Selon la recherche scientifique, une meilleure uniformité des données peut :</p>
+                <ul>
+                    <li><strong>Accélérer la convergence</strong> de 15-30% lors de l'entraînement</li>
+                    <li><strong>Réduire le sur-apprentissage</strong> sur certaines classes</li>
+                    <li><strong>Améliorer la généralisation</strong> sur des cas non vus</li>
+                    <li><strong>Stabiliser les performances</strong> du modèle en production</li>
+                </ul>
+            </div>
+
+            <script>
+            var coll = document.getElementsByClassName("collapsible");
+            var i;
+            for (i = 0; i < coll.length; i++) {
+                coll[i].addEventListener("click", function() {
+                    this.classList.toggle("active");
+                    var content = this.nextElementSibling;
+                    if (content.style.display === "block") {
+                        content.style.display = "none";
+                    } else {
+                        content.style.display = "block";
+                    }
+                });
+            }
+            </script>
+        </div>
+        
+
+            <div class="section">
+                <h2>📚 Guide d'Interprétation pour les Métiers</h2>
+                <div class="warning">
+                    <h4>🎯 Comment utiliser ce rapport</h4>
+                    <p>Ce rapport vous aide à comprendre si vos données d'entraînement sont de bonne qualité.
+                    Des données bien distribuées (uniformes) permettent à votre modèle d'apprendre plus efficacement.</p>
+                </div>
+
+                <h3>📊 Échelles d'évaluation</h3>
+                <table>
+                    <tr><th>Métrique</th><th>Échelle</th><th>Signification Métier</th></tr>
+                    <tr><td><strong>Score d'Uniformité</strong></td><td>0.0 à 1.0 <span class="scale-bar"></span></td><td>
+                        <span class="quality-excellent">≥0.8 Excellent</span> -
+                        <span class="quality-good">0.6-0.8 Bon</span> -
+                        <span class="quality-average">0.4-0.6 Moyen</span> -
+                        <span class="quality-poor">&lt;0.4 Faible</span>
+                    </td></tr>
+                    <tr><td><strong>Couverture Spatiale</strong></td><td>0.0 à 1.0 <span class="scale-bar"></span></td><td>
+                        <span class="quality-excellent">≥0.7 Excellent</span> -
+                        <span class="quality-good">0.5-0.7 Bon</span> -
+                        <span class="quality-average">0.3-0.5 Moyen</span> -
+                        <span class="quality-poor">&lt;0.3 Faible</span>
+                    </td></tr>
+                    <tr><td><strong>Taux d'Outliers</strong></td><td>% du dataset</td><td>
+                        <span class="quality-excellent">&lt;1% Excellent</span> -
+                        <span class="quality-good">1-3% Bon</span> -
+                        <span class="quality-average">3-5% Acceptable</span> -
+                        <span class="quality-poor">&gt;5% Problématique</span>
+                    </td></tr>
+                </table>
+
+                <h3>🔍 Définitions Simplifiées</h3>
+                <ul>
+                    <li><strong>Uniformité</strong> : Vos données sont-elles bien réparties ? Une bonne uniformité évite que le modèle soit biaisé vers certains types de textes.</li>
+                    <li><strong>Couverture</strong> : Vos données exploitent-elles bien l'espace disponible ? Une bonne couverture assure que le modèle peut gérer la diversité des cas réels.</li>
+                    <li><strong>Outliers</strong> : Textes très différents du reste. Peuvent indiquer des erreurs d'étiquetage ou des cas très rares.</li>
+                    <li><strong>h_min</strong> : Distance minimale entre les données. Plus c'est élevé, mieux c'est distribué.</li>
+                </ul>
+            </div>
+        </body>
+        </html>
+        
